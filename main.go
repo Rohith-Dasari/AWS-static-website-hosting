@@ -42,7 +42,7 @@ func main() {
 	if err != nil {
 		var alreadyExists *cfTypes.AlreadyExistsException
 		if ok := (errors.As(err, &alreadyExists)); ok {
-			fmt.Println("Stack already exists – updating instead")
+			fmt.Println("Stack already exists - updating instead")
 			_, err2 := cfClient.UpdateStack(ctx, &cf.UpdateStackInput{
 				StackName:    aws.String(stackName),
 				TemplateBody: aws.String(templateBody),
